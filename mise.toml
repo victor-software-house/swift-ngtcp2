@@ -1,6 +1,6 @@
 [tools]
 # Builds the package on Linux (CI). On macOS, Swift comes with Xcode.
-swift = { version = "6.4.0", os = ["linux"] }
+swift = { version = "6.4.3", os = ["linux"] }
 
 [tasks.sources]
 description = "Write the source lists in Package.swift from the pinned submodules"
