@@ -11,6 +11,9 @@ on:
 permissions:
   contents: read
 
+env:
+  MISE_ENV: ci
+
 concurrency:
   group: upstream
   cancel-in-progress: false
@@ -18,8 +21,11 @@ concurrency:
 jobs:
   update:
     name: Move submodules to upstream releases
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - name: Mint the pull request token
         id: app-token
@@ -34,7 +40,14 @@ jobs:
         with:
           submodules: recursive
           token: ${{ steps.app-token.outputs.token }}
-      - uses: jdx/mise-action@2d8d4cafcbd33be2ea37d2b6f5ad595363d1f1ca # v5.1.1
+      - name: Install locked tools
+        timeout-minutes: 5
+        uses: victor-software-house/actions/mise@25b3b3835d5dd29be9c32049ffac77fc6b9d4949 # main, 2026-12-03
+        with:
+          mirror-url: ${{ secrets.RELEASE_MIRROR_URL }}
+          mirror-key: ${{ secrets.RELEASE_MIRROR_CI_KEY }}
+          version: 2026.11.16
+          cache_save: "false"
       - run: mise run upstream
       - name: Open a pull request when a submodule moved
         env:
