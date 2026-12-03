@@ -2,7 +2,11 @@
 toml-version = "v1.0.0"
 
 [files]
-exclude = [".build/**"]
+exclude = [
+  ".build/**",
+  "Sources/ngtcp2/ngtcp2/**",
+  "Sources/nghttp3/nghttp3/**",
+]
 
 [format.rules]
 indent-width = 2

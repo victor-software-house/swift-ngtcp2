@@ -17,3 +17,7 @@ files:
   ".build/**": {styles: []}
   # A tool writes CHANGELOG.md; nobody edits it by hand.
   "CHANGELOG.md": {styles: []}
+  # A tool writes Sources/ngtcp2/ngtcp2/**; nobody edits it by hand.
+  "Sources/ngtcp2/ngtcp2/**": {styles: []}
+  # A tool writes Sources/nghttp3/nghttp3/**; nobody edits it by hand.
+  "Sources/nghttp3/nghttp3/**": {styles: []}

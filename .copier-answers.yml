@@ -7,7 +7,9 @@ ci_runner: github-hosted
 ci_secrets: []
 ci_submodules: recursive
 default_branch: main
-generated_paths: []
+generated_paths:
+- Sources/ngtcp2/ngtcp2/**
+- Sources/nghttp3/nghttp3/**
 github_owner: victor-software-house
 layer: whole
 linux_image: ubuntu-26.04

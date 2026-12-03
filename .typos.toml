@@ -5,4 +5,4 @@
 extend-ignore-re = ["\\[`[0-9a-f]{7,40}`\\]"]
 
 [files]
-extend-exclude = ["*.lock"]
+extend-exclude = ["*.lock", "Sources/ngtcp2/ngtcp2/**", "Sources/nghttp3/nghttp3/**"]

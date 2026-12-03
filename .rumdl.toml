@@ -1,7 +1,12 @@
 # Markdown lint, checked by `mise run lint:md`.
 [global]
 # A release tool writes CHANGELOG.md; nobody edits it by hand.
-exclude = [".build/**", "CHANGELOG.md"]
+exclude = [
+  ".build/**",
+  "CHANGELOG.md",
+  "Sources/ngtcp2/ngtcp2/**",
+  "Sources/nghttp3/nghttp3/**",
+]
 # Prose uses semantic line breaks, so line length is not linted.
 disable = ["MD013"]
 # Heading anchors (MD051), reference labels (MD052) and relative links to
