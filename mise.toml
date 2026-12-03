@@ -26,7 +26,8 @@ locked = true
 # which wins over the conf.d task. A check of the repository's own joins by tag.
 [tasks.check]
 description = "Every check this package runs"
-depends = ["swift:build", "swift:test", "check:repo"]
+depends = ["check:repo"]
+run = [{ task = "swift:build" }, { task = "swift:test" }]
 
 [tasks.sources]
 description = "Write the source lists in Package.swift from the pinned submodules"
