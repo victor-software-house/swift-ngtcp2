@@ -1,0 +1,54 @@
+# Changes here will be overwritten by Copier; edit with `copier update --data`.
+_commit: v0.0.185
+_src_path: https://github.com/victor-software-house/templates.git
+build_os: macos
+ci_extra_tasks: []
+ci_runner: github-hosted
+ci_secrets: []
+ci_submodules: recursive
+default_branch: main
+generated_paths:
+- Sources/ngtcp2/ngtcp2/**
+- Sources/nghttp3/nghttp3/**
+github_owner: victor-software-house
+layer: whole
+linux_image: ubuntu-26.04
+macos_image: macos-27
+merge_queue: true
+merge_queue_cancel_lower: true
+mise_experimental: false
+pieces:
+- hooks
+- lint_markdown
+- lint_toml
+- lint_typos
+- lint_shell
+- lint_prose
+- ci
+- drift_check
+- swift_tasks
+pieces_extra:
+- lint_workflows
+platforms:
+- linux-x64
+- macos-arm64
+project: swift-package
+prose_fail_level: error
+repository_visibility: public
+swift_version: 6.4.3
+verify_tasks:
+-   name: Linux
+    runner: ubuntu-26.04
+    task: check
+-   name: macOS
+    runner: xcode-27
+    task: check
+verify_timeout: 15
+workflow_policy:
+- drafts
+- concurrency
+- labels
+- permissions
+- pins
+- mise_env
+workflow_policy_namespaces: []
