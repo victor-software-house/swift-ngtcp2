@@ -115,7 +115,7 @@ let package = Package(
     ],
     dependencies: [
         // The BoringSSL ngtcp2 links: the copy swift-nio-ssl already builds (README "BoringSSL").
-        .package(url: "https://github.com/apple/swift-nio-ssl.git", from: "2.37.7"),
+        .package(url: "https://github.com/apple/swift-nio-ssl.git", from: "2.37.8"),
     ],
     targets: [
         // ngtcp2's library and its BoringSSL crypto backend. include/openssl/ maps the headers the
